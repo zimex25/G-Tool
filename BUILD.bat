@@ -1,0 +1,27 @@
+@echo off
+title G Tool 1.1.3 - build
+cd /d "%~dp0"
+
+echo.
+echo   G Tool 1.1.3
+echo   ===========
+echo.
+echo   Building. If no compiler is installed, a portable one is
+echo   downloaded automatically (about 75 MB, one time only).
+echo.
+echo   Do NOT click inside this window while it builds - Windows pauses
+echo   whatever is running when you select text in a console, and the
+echo   build then looks frozen. If that happens, press Esc.
+echo.
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0BUILD.ps1"
+
+if errorlevel 1 (
+    echo.
+    echo   The build did not finish. The messages above say why.
+    echo.
+)
+
+echo.
+echo   This window stays open so you can read any messages.
+pause

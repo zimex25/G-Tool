@@ -1,0 +1,5 @@
+dist/
+build/
+w64devkit/
+w64devkit.zip
+*.o
